@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "GitHub Profile Analyzer",
+    "description": "Backend service that analyzes a GitHub user profile and stores insights in MySQL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "username", "value": "octocat" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/profile/analyze/{{username}}"
+      }
+    },
+    {
+      "name": "Get All Profiles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profile?sortBy=followers&order=desc&limit=20&page=1"
+      }
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/profile/{{username}}"
+      }
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/profile/{{username}}"
+      }
+    }
+  ]
+}
